@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* PickleReserve Design Tokens (portable to vanilla CSS :root) */
+  --color-deep-forest: #143628;
+  --color-forest: #1f513d;
+  --color-forest-hover: #184231;
+  --color-ivory: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #efede7;
+  --color-lime-muted: #9ec150;
+  --color-lime-soft: #e7f0cf;
+  --color-lime-ink: #364d12;
+  --color-charcoal: #1e2421;
+  --color-muted: #555f59;
+  --color-border-hairline: #dcd9d0;
+  --color-border-strong: #c6c2b6;
+
+  /* Semantic Status Colors (always paired with text/icon) */
+  --color-status-processing-bg: #f6eedc;
+  --color-status-processing-ink: #6f4b0c;
+  --color-status-processing-border: #e1cf9f;
+
+  --color-status-approved-bg: #e2eee7;
+  --color-status-approved-ink: #174c35;
+  --color-status-approved-border: #b6d3c2;
+
+  --color-status-danger-bg: #f7e4e2;
+  --color-status-danger-ink: #84251e;
+  --color-status-danger-border: #e3b8b3;
+
+  --color-status-neutral-bg: #ebeae5;
+  --color-status-neutral-ink: #474e4a;
+  --color-status-neutral-border: #d4d2c9;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom minimal scrollbar for vertical time wheel selectors */
+.wheel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c6c2b6 transparent;
+  scroll-snap-type: y proximity;
+}
+
+.wheel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wheel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wheel-scroll::-webkit-scrollbar-thumb {
+  background-color: #c6c2b6;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

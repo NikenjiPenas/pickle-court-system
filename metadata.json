@@ -1,0 +1,6 @@
+{
+  "name": "PickleReserve",
+  "description": "Online pickleball court reservation and club management system with guest booking, split daytime/evening pricing, booking lookup, and administrator portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
